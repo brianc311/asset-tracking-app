@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load phone_qr %}
 {% block title %}{{ branding.scan_page_title }} — {{ branding.site_name }}{% endblock %}
 {% block extra_head %}
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -25,6 +26,7 @@
 
 <div class="toolbar no-print" style="margin-bottom:1rem">
   <a href="{% url 'scan:register' %}" class="btn btn-primary">+ Add Item (scan fields independently)</a>
+  {% phone_qr_button "/scan/" %}
 </div>
 
 <div class="card-grid">

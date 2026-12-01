@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static phone_qr %}
 {% block title %}Start Scan — {{ branding.site_name }}{% endblock %}
 {% block content %}
 <h1 class="page-title">Start a Scan Session</h1>
 <p class="page-subtitle">Choose the site you are scanning. All items in this session will be grouped under that name.</p>
+<div class="toolbar no-print">{% phone_qr_button "/scan/" %}</div>
 
 <div class="card" style="max-width:480px">
   <form method="post">

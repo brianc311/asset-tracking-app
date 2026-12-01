@@ -1,9 +1,10 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static phone_qr %}
 {% block title %}Start Batch Scan — {{ branding.site_name }}{% endblock %}
 {% block content %}
 <h1 class="page-title">Start Batch Scan</h1>
 <p class="page-subtitle">Choose the site and product type for this batch.</p>
+<div class="toolbar no-print">{% phone_qr_button "/scan/batch/" %}</div>
 
 <div class="card" style="max-width:480px">
   <form method="post" action="{% url 'scan:batch_start' %}">

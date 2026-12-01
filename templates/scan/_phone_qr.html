@@ -1,0 +1,29 @@
+{% if phone_url %}
+<button type="button" class="btn btn-secondary" id="phone-qr-open">Phone QR</button>
+<div id="phone-qr-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="phone-qr-title">
+  <div class="modal-box" style="text-align:center">
+    <h3 class="modal-title" id="phone-qr-title">Open on the phone</h3>
+    <p class="modal-body">Point the phone camera at this code. It opens this scan page on the phone.</p>
+    <img src="data:image/png;base64,{{ qr_image }}" alt="QR code for {{ phone_url }}" width="220" height="220" style="background:#fff;padding:8px">
+    <p style="word-break:break-all;font-size:0.875rem"><code id="phone-qr-url">{{ phone_url }}</code></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="phone-qr-close">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var open = document.getElementById("phone-qr-open");
+  var modal = document.getElementById("phone-qr-modal");
+  var close = document.getElementById("phone-qr-close");
+  if (!open || !modal || !close) return;
+  open.addEventListener("click", function () { modal.classList.add("open"); });
+  close.addEventListener("click", function () { modal.classList.remove("open"); });
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) modal.classList.remove("open");
+  });
+})();
+</script>
+{% else %}
+<p class="page-subtitle">Connect this PC to the network to show a phone QR code.</p>
+{% endif %}

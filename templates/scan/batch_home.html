@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static phone_qr %}
 {% block title %}Batch Scan — {{ branding.site_name }}{% endblock %}
 {% block extra_head %}
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -11,6 +11,7 @@
   Type: <strong>{{ product_name }}</strong>
   {% if started_at_display %}— Started {{ started_at_display }}{% endif %}
 </p>
+<div class="toolbar no-print">{% phone_qr_button "/scan/batch/" %}</div>
 
 <div class="card" id="continuous-scan-card" style="max-width:640px">
   <h2 style="margin-top:0">Continuous scan</h2>
